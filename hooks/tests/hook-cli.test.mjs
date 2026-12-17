@@ -65,3 +65,25 @@ test("unparseable input fails closed with exit 2", () => {
   const r = run("{not json", true);
   assert.equal(r.status, 2);
 });
+
+test("PreToolUse with input nested too deeply to scan: fails closed (exit 2)", () => {
+  let deep = { note: "x" };
+  for (let i = 0; i < 100; i++) deep = { d: deep };
+  const r = run({ session_id: "s", hook_event_name: "PreToolUse", tool_name: "Write", tool_use_id: "t3", tool_input: deep });
+  assert.equal(r.status, 2);
+});
+
+test("PreToolUse with PHI in an object key: not passed through unmasked", () => {
+  const r = run({ session_id: "s", hook_event_name: "PreToolUse", tool_name: "Write", tool_use_id: "t4", tool_input: { "SSN 123-45-6789": "x" } });
+  assert.equal(r.status, 0);
+  const out = JSON.parse(r.stdout).hookSpecificOutput;
+  assert.equal(out.permissionDecision, "deny");
+});
+
+test("PreToolUse whose masked input still contains PHI: deny, not ask", () => {
+  const r = run({ session_id: "s", hook_event_name: "PreToolUse", tool_name: "Write", tool_use_id: "t5", tool_input: { content: "Patient: Dana Whitfield", phone: 5551234567 } });
+  assert.equal(r.status, 0);
+  const out = JSON.parse(r.stdout).hookSpecificOutput;
+  assert.notEqual(out.permissionDecision, "allow");
+  assert.ok(!JSON.stringify(out.updatedInput ?? {}).includes("Whitfield"));
+});

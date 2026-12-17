@@ -266,11 +266,26 @@ export function maskDeep(value) {
   return value;
 }
 
-/** Concatenate every string inside a tool_input object for scanning. */
-export function collectStrings(value, acc = []) {
+/**
+ * Collect every scannable value inside a tool_input object: strings, numbers,
+ * booleans and object keys (a key can carry an identifier too). Throws on
+ * nesting deeper than MAX_DEPTH or more than MAX_VALUES values, so the hook
+ * fails closed instead of scanning a partial view.
+ */
+export const MAX_DEPTH = 32;
+export const MAX_VALUES = 20000;
+export function collectStrings(value, acc = [], depth = 0) {
+  if (depth > MAX_DEPTH) throw new Error("PHI guard: tool input nested too deeply to scan");
+  if (acc.length > MAX_VALUES) throw new Error("PHI guard: tool input too large to scan");
   if (typeof value === "string") acc.push(value);
-  else if (Array.isArray(value)) value.forEach((v) => collectStrings(v, acc));
-  else if (value && typeof value === "object") Object.values(value).forEach((v) => collectStrings(v, acc));
+  else if (typeof value === "number" || typeof value === "bigint" || typeof value === "boolean") acc.push(String(value));
+  else if (Array.isArray(value)) value.forEach((v) => collectStrings(v, acc, depth + 1));
+  else if (value && typeof value === "object") {
+    for (const [k, v] of Object.entries(value)) {
+      acc.push(k);
+      collectStrings(v, acc, depth + 1);
+    }
+  }
   return acc;
 }
 

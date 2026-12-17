@@ -49,6 +49,22 @@ export function handleHookInput(input, { now = () => new Date().toISOString(), n
         audit,
       };
     }
+    // Fail closed: detection runs on the joined text, masking runs per field, so
+    // re-scan what masking produced. If anything is still found (PHI split across
+    // fields, numbers, object keys), deny instead of passing it on.
+    const masked = maskDeep(input.tool_input);
+    if (evaluate(collectStrings(masked).join("\n"), "tool").decision !== "allow") {
+      return {
+        output: {
+          hookSpecificOutput: {
+            hookEventName: "PreToolUse",
+            permissionDecision: "deny",
+            permissionDecisionReason: `PHI guard blocked ${input.tool_name}: ${cats} could not be fully masked. Remove it and retry.`,
+          },
+        },
+        audit: { ...audit, decision: "block" },
+      };
+    }
     // Mask and let the normal permission flow continue ("ask" shows the masked input
     // to the person; it never auto-approves a call the user would otherwise review).
     return {
@@ -57,7 +73,7 @@ export function handleHookInput(input, { now = () => new Date().toISOString(), n
           hookEventName: "PreToolUse",
           permissionDecision: "ask",
           permissionDecisionReason: `PHI guard masked ${cats} in this ${input.tool_name} call.`,
-          updatedInput: maskDeep(input.tool_input),
+          updatedInput: masked,
         },
       },
       audit,

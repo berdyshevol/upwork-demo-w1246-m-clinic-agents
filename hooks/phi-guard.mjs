@@ -7,7 +7,7 @@
 // audit : one JSON line per PHI event appended to $PHI_AUDIT_LOG, else
 //         $CLAUDE_PLUGIN_DATA/phi-audit.jsonl. The line holds ids and counts only.
 //
-// Fails closed: if the input cannot be parsed, the hook exits 2 (Claude Code blocks).
+// Fails closed: if the input cannot be parsed, or anything throws, the hook exits 2 (Claude Code blocks).
 
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -29,7 +29,13 @@ async function main() {
     process.stderr.write("PHI guard: could not parse hook input; blocking to stay safe.\n");
     process.exit(2);
   }
-  const { output, audit } = handleHookInput(input);
+  let output, audit;
+  try {
+    ({ output, audit } = handleHookInput(input));
+  } catch {
+    process.stderr.write("PHI guard: could not scan this input; blocking to stay safe.\n");
+    process.exit(2);
+  }
   if (audit) {
     const file = auditPath();
     try {
@@ -44,4 +50,7 @@ async function main() {
   process.exit(0);
 }
 
-main();
+main().catch(() => {
+  process.stderr.write("PHI guard: unexpected error; blocking to stay safe.\n");
+  process.exit(2);
+});
