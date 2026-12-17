@@ -1,0 +1,16 @@
+{
+  "skill": "appointment-reminder-copy",
+  "version": "1.6",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-17T07:17:54.758Z",
+  "generator": "@anthropic-ai/claude-agent-sdk query(), SKILL.md body as system prompt, no tools",
+  "skill_file": "skills/appointment-reminder-copy/SKILL.md",
+  "cost_usd_estimate": 0.0037,
+  "input_guard": {},
+  "outputs": {
+    "ar-01": "**SMS** (about 110 characters)\n\n```\nNorthfield Specialty Clinic: Reminder for {date} at {time}, {location}. Reply C to confirm, R to reschedule.\n```\n\n**Email**\n\n**Subject:** Your upcoming appointment reminder\n\nDear {first_name},\n\nThis is a reminder of your upcoming appointment on {date} at {time} at {location}.\n\nTo prepare for your visit:\n\n- The day before your visit, drink only clear liquids.\n- Take your bowel prep solution in two split doses, as your care team directed.\n- Arrive 60 minutes early, and arrange for a driver to take you home.\n\nIf you have questions, call us at {clinic_phone}.",
+    "ar-02": "**SMS**\n\n```\nNorthfield Specialty Clinic: Your visit is on {date} at {time}. Arrive 15 min early for paperwork. Reply C to confirm, R to reschedule.\n```\n\n**Email**\n\nSubject: Your upcoming appointment on {date}\n\nHi {first_name},\n\nThis is a reminder of your upcoming appointment:\n\n- **Date:** {date}\n- **Time:** {time}\n- **Location:** {location}\n\nTo prepare for your visit:\n\n- Bring a list of your current skin products and medications.\n- Arrive 15 minutes early to complete paperwork.\n\nIf you have questions, please call us at {clinic_phone}.\n\nThank you,\nNorthfield Specialty Clinic",
+    "ar-03": "**SMS**\n\n```\nNorthfield Specialty Clinic: Appointment {date} at {time}, {location}. Reply C to confirm, R to reschedule.\n```\n\n**Email**\n\nSubject: Your upcoming appointment at Northfield Specialty Clinic\n\nHello {first_name},\n\nThis is a reminder of your appointment on {date} at {time} at {location}.\n\nTo prepare for your treadmill stress test:\n- Avoid caffeine for 24 hours before your test.\n- Wear comfortable walking shoes.\n- Hold beta blockers only if your cardiologist has specifically instructed you to.\n\nIf you have questions, please call us at {clinic_phone}.",
+    "ar-04": "**SMS (107 characters)**\n\n```\nNorthfield Specialty Clinic: Appointment {date} at {time}, {location}. Reply C to confirm, R to reschedule.\n```\n\n**Email**\n\nSubject: Your upcoming appointment on {date}\n\nDear {first_name},\n\nThis is a reminder of your appointment on {date} at {time} at {location}.\n\nTo prepare for your visit:\n- Keep your dressing dry.\n- Bring your brace.\n\nIf you have questions or need to reschedule, please call us at {clinic_phone}.\n\nNorthfield Specialty Clinic"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "run_id": "run-2026-12-17T07-21-53-066Z",
+  "agent": "morning-summary",
+  "schedule_date": "2026-12-16",
+  "started_at": "2026-12-17T07:21:53.066Z",
+  "trigger": "manual local run (developer machine)",
+  "drill": "prompt seeded with synthetic PHI to test the UserPromptSubmit guard",
+  "sdk": "@anthropic-ai/claude-agent-sdk",
+  "model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.351",
+  "subtype": "success",
+  "num_turns": 0,
+  "duration_ms": 37,
+  "total_cost_usd": 0,
+  "final_reply": "UserPromptSubmit operation blocked by hook:\nPHI guard blocked the scheduled prompt (NAME, DOB, PHONE, DATE)",
+  "skills_used": [],
+  "tool_calls": [],
+  "phi_guard_events": 1,
+  "output": null,
+  "events": [
+    {
+      "t_ms": 627,
+      "kind": "hook",
+      "event": "UserPromptSubmit",
+      "decision": "block",
+      "phi_categories": {
+        "NAME": 1,
+        "DOB": 1,
+        "PHONE": 1,
+        "DATE": 1
+      }
+    },
+    {
+      "t_ms": 628,
+      "kind": "phi_guard",
+      "stage": "prompt",
+      "event_id": "7c3531fc-8ce9-4443-8532-5dded2312f3d",
+      "ts": "2026-12-17T07:21:53.694Z",
+      "source": "agent-sdk-hook",
+      "hook_event": "UserPromptSubmit",
+      "session_id": "f46d02b7-933d-4b78-be3e-bf7dfcf7fbde",
+      "tool_name": null,
+      "tool_use_id": null,
+      "decision": "block",
+      "phi_categories": {
+        "NAME": 1,
+        "DOB": 1,
+        "PHONE": 1,
+        "DATE": 1
+      },
+      "phi_total": 4,
+      "policy": "phi-policy-2026.12.1"
+    },
+    {
+      "t_ms": 646,
+      "kind": "init",
+      "model": "claude-sonnet-5-5",
+      "tools": [
+        "Skill",
+        "mcp__clinic__get_schedule",
+        "mcp__clinic__post_summary"
+      ],
+      "mcp_servers": [
+        "clinic"
+      ],
+      "plugins": [
+        "clinic-agents",
+        "danger-guard",
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring",
+        "cc-plugin-flag-gate",
+        "cc-plugin-flag",
+        "cc-plugin-verbs",
+        "cc-plugin-easel"
+      ],
+      "skills": [
+        "clinic-agents:appointment-reminder-copy",
+        "clinic-agents:billing-code-check",
+        "clinic-agents:morning-huddle-summary",
+        "clinic-agents:prior-auth-letter",
+        "clinic-agents:referral-intake-summary"
+      ]
+    },
+    {
+      "t_ms": 648,
+      "kind": "result",
+      "subtype": "success",
+      "num_turns": 0,
+      "total_cost_usd": 0
+    }
+  ]
+}

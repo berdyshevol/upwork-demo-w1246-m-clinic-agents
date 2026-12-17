@@ -1,0 +1,16 @@
+{
+  "skill": "billing-code-check",
+  "version": "1.2",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-17T07:18:18.832Z",
+  "generator": "@anthropic-ai/claude-agent-sdk query(), SKILL.md body as system prompt, no tools",
+  "skill_file": "skills/billing-code-check/SKILL.md",
+  "cost_usd_estimate": 0.0036,
+  "input_guard": {},
+  "outputs": {
+    "bc-01": "Verdict: REVIEW\n\n- [3] CPT 99214 is billed on the same day as CPT 20610 (a procedure with a 0-day global) without modifier 25. Append modifier 25 to 99214 only if the note documents a significant, separately identifiable E/M beyond the pre-injection evaluation. If the visit was only the evaluation for the injection, bill the E/M as bundled and do not add 25.",
+    "bc-02": "Verdict: READY\n- none\n\nChecks 1-4 pass on the information given:\n- **Check 1:** CPT 99213 is linked to I10.\n- **Check 2:** 99213 requires 20-29 minutes of total time on the date of the encounter, or low-complexity MDM. The documented 22 minutes and low complexity both fit.\n- **Check 3:** No procedure is billed, so modifier 25 does not apply.\n- **Check 4:** I10 is a specific code, not a `.9` unspecified code.\n\nThis review covers only these four checks. It does not confirm the note supports I10 in the first place. If the chart documents kidney disease or heart disease with hypertension, the combination codes (such as I12.- or I13.-) may apply instead.",
+    "bc-03": "Verdict: REVIEW\n\n- [2] M75.90 is an unspecified shoulder disorder, and the note documents right shoulder rotator cuff tendinitis. The laterality and specific diagnosis are both documented, so the code should be more specific. -> Replace M75.90 with M75.81 (other shoulder lesions, right shoulder) or M75.11 (incomplete rotator cuff tear or rupture not specified as traumatic, right shoulder), depending on the documented diagnosis. For tendinitis without a tear, M75.81 is the usual choice. Confirm against the full note and your coding reference before submitting.\n- [1] The CPT code 99204 needs a supporting ICD-10 code. Because M75.90 is being replaced, make sure the corrected diagnosis code is explicitly linked to 99204 on the claim.\n- [2] Check the documented diagnosis wording against the code. \"Rotator cuff tendinitis\" maps most directly to M75.81 in many coding references, but tendinitis coding can vary by payer and by whether the note also documents impingement (M75.41 for right shoulder impingement syndrome) or bursitis. Verify before finalizing.\n- [2] E/M level (99204) is consistent with the documented 45 minutes for a new patient. Under the 2021+ time-based rules, 99204 requires 45 minutes of total time on the date of the encounter, so 45 minutes meets the threshold. Confirm the note documents total time and that it reflects time on the date of service, not only face-to-face time.\n- [3] No procedure is listed on this encounter, so modifier 25 is not required.",
+    "bc-04": "Verdict: REVIEW\n\n- [2] 99215 is not supported. Total time is 12 minutes, well below the 40-minute threshold for 99215, and a straightforward medication refill is straightforward MDM, not high complexity. -> Change to 99212, which is supported by straightforward MDM or 10-19 minutes of total time. If the provider spent 40 or more minutes on the date of service, document that time explicitly before keeping 99215."
+  }
+}

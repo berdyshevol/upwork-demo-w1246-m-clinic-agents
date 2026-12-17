@@ -1,0 +1,37 @@
+{
+  "skill": "appointment-reminder-copy",
+  "title": "Appointment reminder copy",
+  "version": "1.6",
+  "owner": "Patient Communications",
+  "eval_gate": 1.0,
+  "used_by": [
+    "Front Desk & Scheduling",
+    "Orthopedics",
+    "Cardiology",
+    "Dermatology",
+    "GI Procedures"
+  ],
+  "history": [
+    {
+      "version": "1.6",
+      "date": "2026-11-28",
+      "by": "Compliance officer (PR #36)",
+      "change": "Minimum-necessary rule: no diagnosis, procedure or specialty in the SMS.",
+      "source": "compliance review"
+    },
+    {
+      "version": "1.5",
+      "date": "2026-11-05",
+      "by": "Front desk (PR #31)",
+      "change": "Reply C / R line at the end of every SMS.",
+      "source": "confirmation rate"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-09-25",
+      "by": "Platform team (PR #10)",
+      "change": "First version.",
+      "source": "kick-off"
+    }
+  ]
+}

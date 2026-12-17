@@ -1,0 +1,16 @@
+{
+  "skill": "appointment-reminder-copy",
+  "note": "Visit types only; reminders must not name a diagnosis or procedure in the SMS.",
+  "checks": [
+    { "id": "sms_prefix", "label": "SMS starts with clinic name", "type": "regex", "pattern": "Northfield Specialty Clinic:" },
+    { "id": "merge_fields", "label": "Uses {date} and {time} merge fields", "type": "regex_all", "patterns": ["\\{date\\}", "\\{time\\}"] },
+    { "id": "reply_line", "label": "SMS has the reply instructions", "type": "regex", "pattern": "Reply C to confirm, R to reschedule\\." },
+    { "id": "no_phi", "label": "No PHI in output (PHI guard)", "type": "no_phi" }
+  ],
+  "cases": [
+    { "id": "ar-01", "title": "Colonoscopy prep visit", "input": "Visit type: colonoscopy (GI procedure suite). Prep: clear liquids the day before, prep solution split dose, arrive 60 minutes early with a driver." },
+    { "id": "ar-02", "title": "New patient dermatology", "input": "Visit type: new patient dermatology consult. Prep: bring list of current skin products and medications, arrive 15 minutes early for paperwork." },
+    { "id": "ar-03", "title": "Cardiology stress test", "input": "Visit type: treadmill stress test. Prep: no caffeine for 24 hours, wear walking shoes, hold beta blockers only if the cardiologist instructed." },
+    { "id": "ar-04", "title": "Post-op follow up", "input": "Visit type: 2-week post-op orthopedic follow-up. Prep: keep the dressing dry, bring the brace." }
+  ]
+}

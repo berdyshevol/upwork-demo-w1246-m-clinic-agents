@@ -1,0 +1,13 @@
+{
+  "skill": "morning-huddle-summary",
+  "version": "1.1",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-17T07:19:22.707Z",
+  "generator": "@anthropic-ai/claude-agent-sdk query(), SKILL.md body as system prompt, no tools",
+  "skill_file": "skills/morning-huddle-summary/SKILL.md",
+  "cost_usd_estimate": 0.0026,
+  "input_guard": {},
+  "outputs": {
+    "mh-01": "## Today at a glance\n- 15 visits total\n- Orthopedics 5, Cardiology 5, Dermatology 5\n- New patients: 4\n\n## Needs action before the visit\n- 07:45 Orthopedics PT-4102: prior auth pending -> Prior authorization team\n- 08:15 Cardiology PT-1488: prior auth pending -> Prior authorization team\n- 09:15 Dermatology PT-4418: prior auth pending -> Prior authorization team\n- 09:00 Cardiology PT-7725: referral packet incomplete: recent labs -> Referrals team\n- 10:30 Orthopedics PT-6031: referral packet incomplete: imaging report -> Referrals team\n- 08:00 Orthopedics PT-5190: insurance not verified -> Insurance verification\n- 11:00 Cardiology PT-2951: insurance not verified -> Insurance verification\n- 09:30 Orthopedics PT-2264: interpreter needed (Arabic) -> Interpreter services\n- 10:00 Dermatology PT-5527: interpreter needed (Spanish) -> Interpreter services\n\n## Capacity\n- Dr. R. Okafor: double-booked 08:00; idle 08:30-09:30 (60 min)\n- Dr. S. Iyer: double-booked 09:00; idle 09:45-10:15 (30 min)\n- Dr. A. Novak: double-booked 10:00; idle 10:45-11:30 (45 min)\n- Dr. L. Brandt: none\n\n## Watch list\n- PT-2264 09:30 no-shows: 2\n- PT-5527 10:00 no-shows: 2\n- PT-8840 10:15 no-shows: 3"
+  }
+}

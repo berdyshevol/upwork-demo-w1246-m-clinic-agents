@@ -1,0 +1,60 @@
+# Scheduled cloud agent: morning huddle summary (agents/morning-summary.ts).
+#
+# DISABLED BY DEFAULT. The cron trigger only runs the job when the repository
+# variable MORNING_SUMMARY_ENABLED is "true" AND the secret ANTHROPIC_API_KEY is
+# set. Use an API key from an account covered by a BAA with the model provider
+# before real schedules flow through it. The demo repo ships with neither.
+name: morning-summary
+
+on:
+  schedule:
+    - cron: "15 11 * * 1-5" # 06:15 America/New_York (EST), weekdays
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Schedule date (YYYY-MM-DD). The sample data covers 2026-12-16."
+        default: "2026-12-16"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: morning-summary
+  cancel-in-progress: false
+
+jobs:
+  run:
+    if: vars.MORNING_SUMMARY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Require the API key secret
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::ANTHROPIC_API_KEY secret is not set; refusing to run."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: PHI guard tests must pass before the agent runs
+        run: npm run test:hook
+      - name: Run the agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PHI_AUDIT_LOG: ${{ runner.temp }}/phi-audit.jsonl
+        run: npx tsx agents/morning-summary.ts --date "${{ inputs.date || '2026-12-16' }}" --out "${{ runner.temp }}/runs"
+      - name: Keep the run log (ids, counts and the de-identified summary only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: morning-summary-run
+          path: |
+            ${{ runner.temp }}/runs/*.json
+            ${{ runner.temp }}/phi-audit.jsonl
+          if-no-files-found: ignore
+          retention-days: 30

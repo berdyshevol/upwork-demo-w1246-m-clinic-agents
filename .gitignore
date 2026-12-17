@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.vercel/
+stub/
+test-results/
+playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+lib/generated/
+.env*
+.claude/phi-audit.jsonl
+evals/model/results/
+.DS_Store

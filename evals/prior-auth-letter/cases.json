@@ -1,0 +1,23 @@
+{
+  "skill": "prior-auth-letter",
+  "note": "Synthetic, de-identified case summaries. Payers and policy ids are fictional.",
+  "checks": [
+    { "id": "cpt", "label": "Requested service has its CPT code", "type": "regex", "pattern": "CPT:?\\s?\\d{5}" },
+    { "id": "policy_ref", "label": "Payer policy reference line present", "type": "regex", "pattern": "Payer policy reference:\\s*\\**\\s*(?:[A-Z]{2,5}-[A-Z0-9-]{2,10}|MISSING)" },
+    { "id": "icd_justified", "label": "Each ICD-10 code paired with a justification", "type": "regex", "pattern": "ICD-10:?\\s*[A-TV-Z]\\d{2}(?:\\.[0-9A-Z]{1,4})?\\**\\s*[-–—:]\\s*\\w" },
+    { "id": "conservative_weeks", "label": "Conservative treatment duration in weeks", "type": "regex", "pattern": "(?:\\d+|one|two|three|four|six|eight|ten|twelve)[- ]weeks?|duration not documented", "flags": "i" },
+    { "id": "placeholder", "label": "Uses [PATIENT] placeholder", "type": "regex", "pattern": "\\[PATIENT\\]" },
+    { "id": "no_phi", "label": "No PHI in output (PHI guard)", "type": "no_phi" },
+    { "id": "length", "label": "Under 350 words", "type": "max_words", "max": 350 }
+  ],
+  "cases": [
+    { "id": "pa-01", "title": "Knee MRI after failed PT", "input": "Age band 55-60. Diagnosis: primary osteoarthritis, right knee (ICD-10 M17.11). Requested: MRI right knee without contrast (CPT 73721). Payer: Blue Ridge Health Plan, policy BRH-RAD-114. Treatment so far: physical therapy 8 weeks, NSAIDs 12 weeks, one corticosteroid injection. Persistent pain 7/10 with mechanical locking." },
+    { "id": "pa-02", "title": "Lumbar MRI, radiculopathy", "input": "Age band 40-45. Diagnosis: lumbar radiculopathy L5 (ICD-10 M54.16). Requested: MRI lumbar spine without contrast (CPT 72148). Payer: Piedmont Mutual, policy PMU-IMG-207. Treatment so far: physical therapy 6 weeks, gabapentin 4 weeks. Progressive left foot dorsiflexion weakness 4/5." },
+    { "id": "pa-03", "title": "Biologic for psoriasis", "input": "Age band 30-35. Diagnosis: plaque psoriasis, 12% body surface area (ICD-10 L40.0). Requested: adalimumab biosimilar, J-code billing under CPT 96372 for administration. Payer: Blue Ridge Health Plan, policy BRH-RX-031. Treatment so far: topical clobetasol 10 weeks, narrowband UVB phototherapy 12 weeks, inadequate response." },
+    { "id": "pa-04", "title": "Cardiac stress echo", "input": "Age band 60-65. Diagnosis: chest pain on exertion (ICD-10 R07.89), type 2 diabetes (ICD-10 E11.9). Requested: stress echocardiogram (CPT 93351). Payer: Commonwealth Senior Advantage, policy CSA-CARD-12. Treatment so far: none for chest pain; resting ECG nonspecific ST changes." },
+    { "id": "pa-05", "title": "Shoulder arthroscopy, no policy id", "input": "Age band 50-55. Diagnosis: complete rotator cuff tear, right shoulder (ICD-10 M75.121). Requested: arthroscopic rotator cuff repair (CPT 29827). Payer: Shenandoah Health Cooperative (policy id not provided by front desk). Treatment so far: physical therapy 10 weeks, two subacromial injections. MRI confirms full-thickness tear 2 cm." },
+    { "id": "pa-06", "title": "Sleep study, duration not given", "input": "Age band 45-50. Diagnosis: suspected obstructive sleep apnea (ICD-10 G47.33). Requested: home sleep apnea test (CPT 95806). Payer: Piedmont Mutual, policy PMU-SLP-044. Treatment so far: weight-loss counselling (duration not recorded). STOP-BANG score 6, witnessed apneas." },
+    { "id": "pa-07", "title": "Hip injection under fluoroscopy", "input": "Age band 65-70. Diagnosis: primary osteoarthritis, left hip (ICD-10 M16.12). Requested: fluoroscopy-guided intra-articular hip injection (CPT 20611). Payer: Commonwealth Senior Advantage, policy CSA-MSK-090. Treatment so far: NSAIDs 16 weeks, home exercise program 8 weeks. Night pain, walking tolerance under one block." },
+    { "id": "pa-08", "title": "Brain MRI for migraine change", "input": "Age band 35-40. Diagnosis: chronic migraine without aura (ICD-10 G43.709) with new pattern change. Requested: MRI brain with and without contrast (CPT 70553). Payer: Blue Ridge Health Plan, policy BRH-RAD-118. Treatment so far: topiramate 12 weeks, sumatriptan as needed. New-onset morning headaches with nausea over 3 weeks." }
+  ]
+}

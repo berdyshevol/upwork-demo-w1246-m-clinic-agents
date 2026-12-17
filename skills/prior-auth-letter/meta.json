@@ -1,0 +1,43 @@
+{
+  "skill": "prior-auth-letter",
+  "title": "Prior-auth letter draft",
+  "version": "1.4",
+  "owner": "Prior Authorization",
+  "eval_gate": 0.85,
+  "used_by": [
+    "Orthopedics",
+    "Cardiology",
+    "Dermatology",
+    "Prior Authorization"
+  ],
+  "history": [
+    {
+      "version": "1.4",
+      "date": "2026-12-16",
+      "by": "Prior Auth lead (PR #41)",
+      "change": "Payer policy reference line, ICD-10 codes paired with a justification, conservative-therapy duration in weeks, 350-word cap.",
+      "source": "3 payer returns + 2 staff notes"
+    },
+    {
+      "version": "1.3",
+      "date": "2026-11-02",
+      "by": "Orthopedics nurse (PR #33)",
+      "change": "Use the [PATIENT] placeholder instead of asking for the name.",
+      "source": "PHI guard blocked 6 prompts in a week"
+    },
+    {
+      "version": "1.2",
+      "date": "2026-10-11",
+      "by": "Platform team (PR #19)",
+      "change": "Added CPT code to the opening paragraph.",
+      "source": "payer return"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-09-20",
+      "by": "Platform team (PR #7)",
+      "change": "First version, migrated from the shared Google Doc template.",
+      "source": "kick-off"
+    }
+  ]
+}

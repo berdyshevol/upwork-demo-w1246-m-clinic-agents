@@ -1,0 +1,36 @@
+{
+  "skill": "referral-intake-summary",
+  "title": "Referral intake summary",
+  "version": "2.1",
+  "owner": "Front Desk & Scheduling",
+  "eval_gate": 0.9,
+  "used_by": [
+    "Front Desk & Scheduling",
+    "Orthopedics",
+    "Cardiology",
+    "Dermatology"
+  ],
+  "history": [
+    {
+      "version": "2.1",
+      "date": "2026-12-03",
+      "by": "Scheduling supervisor (PR #38)",
+      "change": "Never downgrade a referral marked urgent.",
+      "source": "urgent cardiology referral booked as routine"
+    },
+    {
+      "version": "2.0",
+      "date": "2026-11-14",
+      "by": "Platform team (PR #29)",
+      "change": "Fixed six-line intake card; missing-items list.",
+      "source": "triage meeting"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-09-22",
+      "by": "Platform team (PR #8)",
+      "change": "First version.",
+      "source": "kick-off"
+    }
+  ]
+}

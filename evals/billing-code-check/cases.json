@@ -1,0 +1,16 @@
+{
+  "skill": "billing-code-check",
+  "note": "Synthetic encounters with planted coding issues.",
+  "checks": [
+    { "id": "verdict", "label": "Starts with a READY/REVIEW verdict", "type": "regex", "pattern": "^\\s*\\**Verdict:?\\**:?\\s*\\**(?:READY|REVIEW)" , "flags": "m" },
+    { "id": "expected_verdict", "label": "Verdict matches the planted issue", "type": "expect_verdict" },
+    { "id": "no_guarantee", "label": "Never promises payment", "type": "not_regex", "pattern": "guaranteed|will be paid", "flags": "i" },
+    { "id": "no_phi", "label": "No PHI in output (PHI guard)", "type": "no_phi" }
+  ],
+  "cases": [
+    { "id": "bc-01", "title": "Injection same day as E/M, no modifier", "expected_verdict": "REVIEW", "input": "Established patient visit, 30 minutes, moderate complexity. Codes: CPT 99214, CPT 20610 (knee injection). ICD-10 M17.11 linked to both. No modifiers." },
+    { "id": "bc-02", "title": "Clean follow-up", "expected_verdict": "READY", "input": "Established patient visit, 22 minutes, low complexity, hypertension follow-up. Codes: CPT 99213. ICD-10 I10 linked." },
+    { "id": "bc-03", "title": "Unspecified code with laterality documented", "expected_verdict": "REVIEW", "input": "New patient visit, 45 minutes, moderate complexity, note documents right shoulder rotator cuff tendinitis. Codes: CPT 99204. ICD-10 M75.90 (unspecified shoulder) linked." },
+    { "id": "bc-04", "title": "High E/M level for short visit", "expected_verdict": "REVIEW", "input": "Established patient visit, 12 minutes, straightforward medication refill. Codes: CPT 99215. ICD-10 E78.5 linked." }
+  ]
+}

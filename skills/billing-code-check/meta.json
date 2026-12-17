@@ -1,0 +1,33 @@
+{
+  "skill": "billing-code-check",
+  "title": "Billing code check",
+  "version": "1.2",
+  "owner": "Revenue Cycle",
+  "eval_gate": 0.75,
+  "used_by": [
+    "Revenue Cycle"
+  ],
+  "history": [
+    {
+      "version": "1.2",
+      "date": "2026-12-09",
+      "by": "Billing specialist (PR #40)",
+      "change": "Check 4: unspecified ICD-10 when laterality is documented.",
+      "source": "denials report"
+    },
+    {
+      "version": "1.1",
+      "date": "2026-11-20",
+      "by": "Billing specialist (PR #34)",
+      "change": "Modifier 25 check.",
+      "source": "denials report"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-10-30",
+      "by": "Platform team (PR #24)",
+      "change": "First version.",
+      "source": "kick-off"
+    }
+  ]
+}

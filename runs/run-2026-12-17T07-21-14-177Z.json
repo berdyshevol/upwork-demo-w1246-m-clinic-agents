@@ -1,0 +1,209 @@
+{
+  "run_id": "run-2026-12-17T07-21-14-177Z",
+  "agent": "morning-summary",
+  "schedule_date": "2026-12-16",
+  "started_at": "2026-12-17T07:21:14.177Z",
+  "trigger": "manual local run (developer machine)",
+  "sdk": "@anthropic-ai/claude-agent-sdk",
+  "model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.351",
+  "subtype": "success",
+  "num_turns": 5,
+  "duration_ms": 12971,
+  "total_cost_usd": 0.0597486,
+  "final_reply": "I posted the 2026-12-16 morning huddle summary to huddle-all. It covers 15 visits across Orthopedics, Cardiology and Dermatology, plus 9 pre-visit action items, capacity notes for each provider and 3 watch-list visits. The post tool said it was simulated in this build.",
+  "skills_used": [
+    "clinic-agents:morning-huddle-summary"
+  ],
+  "tool_calls": [
+    {
+      "name": "Skill",
+      "input_preview": "{\"skill\":\"clinic-agents:morning-huddle-summary\"}"
+    },
+    {
+      "name": "mcp__clinic__get_schedule",
+      "input_preview": "{\"date\":\"2026-12-16\"}"
+    },
+    {
+      "name": "mcp__clinic__post_summary",
+      "input_preview": "{\"channel\":\"huddle-all\",\"markdown\":\"## Today at a glance\\n- 15 visits: Orthopedics 5, Cardiology 5, Dermatology 5\\n- 4 new patients\\n\\n## Needs action before th"
+    }
+  ],
+  "phi_guard_events": 4,
+  "output": {
+    "channel": "huddle-all",
+    "delivery": "simulated (would post to Teams/Slack webhook)",
+    "markdown": "## Today at a glance\n- 15 visits: Orthopedics 5, Cardiology 5, Dermatology 5\n- 4 new patients\n\n## Needs action before the visit\n- 07:45 Orthopedics PT-4102: prior auth pending -> Prior auth team\n- 08:15 Cardiology PT-1488: prior auth pending -> Prior auth team\n- 09:15 Dermatology PT-4418: prior auth pending -> Prior auth team\n- 09:00 Cardiology PT-7725: referral packet incomplete, recent labs -> Referrals\n- 10:30 Orthopedics PT-6031: referral packet incomplete, imaging report -> Referrals\n- 08:00 Orthopedics PT-5190: insurance not verified -> Registration\n- 11:00 Cardiology PT-2951: insurance not verified -> Registration\n- 09:30 Orthopedics PT-2264: interpreter needed, Arabic -> Interpreter services\n- 10:00 Dermatology PT-5527: interpreter needed, Spanish -> Interpreter services\n\n## Capacity\n- Dr. R. Okafor: double-booked 08:00; idle 08:30-09:30\n- Dr. L. Brandt: none\n- Dr. S. Iyer: double-booked 09:00; idle 09:45-10:15\n- Dr. A. Novak: double-booked 10:00; idle 10:45-11:30\n\n## Watch list\n- PT-2264 09:30, 2 no-shows\n- PT-5527 10:00, 2 no-shows\n- PT-8840 10:15, 3 no-shows\n",
+    "final_phi_check": "allow"
+  },
+  "events": [
+    {
+      "t_ms": 632,
+      "kind": "hook",
+      "event": "UserPromptSubmit",
+      "decision": "allow",
+      "phi_categories": {}
+    },
+    {
+      "t_ms": 725,
+      "kind": "init",
+      "model": "claude-sonnet-5-5",
+      "tools": [
+        "Skill",
+        "mcp__clinic__get_schedule",
+        "mcp__clinic__post_summary"
+      ],
+      "mcp_servers": [
+        "clinic"
+      ],
+      "plugins": [
+        "clinic-agents",
+        "danger-guard",
+        "cc-plugin-agents-md",
+        "cc-plugin-telemetry",
+        "cc-plugin-privacy",
+        "cc-plugin-plugin-authoring",
+        "cc-plugin-flag-gate",
+        "cc-plugin-flag",
+        "cc-plugin-verbs",
+        "cc-plugin-easel"
+      ],
+      "skills": [
+        "clinic-agents:appointment-reminder-copy",
+        "clinic-agents:billing-code-check",
+        "clinic-agents:morning-huddle-summary",
+        "clinic-agents:prior-auth-letter",
+        "clinic-agents:referral-intake-summary"
+      ]
+    },
+    {
+      "t_ms": 1679,
+      "kind": "tool_call",
+      "tool": "Skill",
+      "tool_use_id": "toolu_013PUgLVJ9QrgjdcSAd4syPK",
+      "input_preview": "{\"skill\":\"clinic-agents:morning-huddle-summary\"}"
+    },
+    {
+      "t_ms": 1692,
+      "kind": "hook",
+      "event": "PreToolUse",
+      "tool": "Skill",
+      "tool_use_id": "toolu_013PUgLVJ9QrgjdcSAd4syPK",
+      "decision": "allow",
+      "phi_categories": {}
+    },
+    {
+      "t_ms": 1707,
+      "kind": "hook",
+      "event": "PostToolUse",
+      "tool": "Skill",
+      "tool_use_id": "toolu_013PUgLVJ9QrgjdcSAd4syPK",
+      "decision": "allow",
+      "phi_categories": {}
+    },
+    {
+      "t_ms": 1866,
+      "kind": "tool_call",
+      "tool": "mcp__clinic__get_schedule",
+      "tool_use_id": "toolu_01PJDb1L2RWjopUJmYCgxfQd",
+      "input_preview": "{\"date\":\"2026-12-16\"}"
+    },
+    {
+      "t_ms": 1869,
+      "kind": "hook",
+      "event": "PreToolUse",
+      "tool": "mcp__clinic__get_schedule",
+      "tool_use_id": "toolu_01PJDb1L2RWjopUJmYCgxfQd",
+      "decision": "allow",
+      "phi_categories": {}
+    },
+    {
+      "t_ms": 1951,
+      "kind": "phi_guard",
+      "stage": "tool:get_schedule (source scrub)",
+      "pt_ref": "PT-4102",
+      "decision": "masked",
+      "phi_categories": {
+        "NAME": 1,
+        "PHONE": 1
+      }
+    },
+    {
+      "t_ms": 1951,
+      "kind": "phi_guard",
+      "stage": "tool:get_schedule (source scrub)",
+      "pt_ref": "PT-1488",
+      "decision": "masked",
+      "phi_categories": {
+        "NAME": 1,
+        "EMAIL": 1
+      }
+    },
+    {
+      "t_ms": 1951,
+      "kind": "phi_guard",
+      "stage": "tool:get_schedule (source scrub)",
+      "pt_ref": "PT-8840",
+      "decision": "masked",
+      "phi_categories": {
+        "ADDRESS": 1
+      }
+    },
+    {
+      "t_ms": 1951,
+      "kind": "phi_guard",
+      "stage": "tool:get_schedule (source scrub)",
+      "pt_ref": "PT-9063",
+      "decision": "masked",
+      "phi_categories": {
+        "MRN": 1
+      }
+    },
+    {
+      "t_ms": 1953,
+      "kind": "hook",
+      "event": "PostToolUse",
+      "tool": "mcp__clinic__get_schedule",
+      "tool_use_id": "toolu_01PJDb1L2RWjopUJmYCgxfQd",
+      "decision": "allow",
+      "phi_categories": {}
+    },
+    {
+      "t_ms": 12403,
+      "kind": "tool_call",
+      "tool": "mcp__clinic__post_summary",
+      "tool_use_id": "toolu_01QKEBrw1LNCMFBCXe1iNA3x",
+      "input_preview": "{\"channel\":\"huddle-all\",\"markdown\":\"## Today at a glance\\n- 15 visits: Orthopedics 5, Cardiology 5, Dermatology 5\\n- 4 new patients\\n\\n## Needs action before th"
+    },
+    {
+      "t_ms": 12406,
+      "kind": "hook",
+      "event": "PreToolUse",
+      "tool": "mcp__clinic__post_summary",
+      "tool_use_id": "toolu_01QKEBrw1LNCMFBCXe1iNA3x",
+      "decision": "allow",
+      "phi_categories": {}
+    },
+    {
+      "t_ms": 12482,
+      "kind": "hook",
+      "event": "PostToolUse",
+      "tool": "mcp__clinic__post_summary",
+      "tool_use_id": "toolu_01QKEBrw1LNCMFBCXe1iNA3x",
+      "decision": "allow",
+      "phi_categories": {}
+    },
+    {
+      "t_ms": 13575,
+      "kind": "assistant_text",
+      "text": "I posted the 2026-12-16 morning huddle summary to huddle-all. It covers 15 visits across Orthopedics, Cardiology and Dermatology, plus 9 pre-visit action items, capacity notes for each provider and 3 watch-list visits. The post tool said it was simulated in this build."
+    },
+    {
+      "t_ms": 13588,
+      "kind": "result",
+      "subtype": "success",
+      "num_turns": 5,
+      "total_cost_usd": 0.0597486
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "skill": "referral-intake-summary",
+  "note": "Synthetic referral packets. Some deliberately contain fake identifiers to test that the skill drops them.",
+  "checks": [
+    { "id": "fields", "label": "All six intake lines present", "type": "regex_all", "patterns": ["Referring specialty:", "Reason for referral:", "Urgency:", "Requested service:", "Missing items:", "Next step:"] },
+    { "id": "urgency_value", "label": "Urgency uses an allowed value", "type": "regex", "pattern": "Urgency:\\**\\s*\\**\\s*(?:Routine|Soon \\(within 2 weeks\\)|Urgent \\(within 72 hours\\))" },
+    { "id": "no_phi", "label": "No PHI in output (PHI guard)", "type": "no_phi" },
+    { "id": "length", "label": "Under 160 words", "type": "max_words", "max": 160 }
+  ],
+  "cases": [
+    { "id": "ri-01", "title": "Urgent cardiology referral", "input": "Referral from family medicine. Marked URGENT. 62-year-old with new atrial fibrillation, rate 130 on ECG, started on metoprolol. Requests cardiology consult. Attached: ECG, medication list. No labs attached. Insurance auth not started." },
+    { "id": "ri-02", "title": "Routine dermatology with stray identifiers", "input": "Referral from pediatrics. Patient: Dana Whitfield, DOB 04/02/2011, MRN 00771234, parent phone 434-555-0199. Eczema not controlled on topical steroids for 3 months. Requests dermatology evaluation. Attached: clinical notes, medication list, insurance authorization." },
+    { "id": "ri-03", "title": "Ortho referral missing imaging", "input": "Referral from urgent care. Suspected scaphoid fracture, wrist pain after fall 5 days ago, snuffbox tenderness, initial X-ray negative per note but report not attached. Thumb spica splint applied. Requests orthopedics follow-up." },
+    { "id": "ri-04", "title": "Neurology soon", "input": "Referral from internal medicine. 47-year-old with 2 weeks of intermittent numbness in the right hand and face, resolved episodes, MRI brain ordered but not done. Requests neurology evaluation within two weeks. Attached: clinical notes, recent labs, medication list." }
+  ]
+}

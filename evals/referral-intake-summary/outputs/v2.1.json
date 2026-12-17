@@ -1,0 +1,18 @@
+{
+  "skill": "referral-intake-summary",
+  "version": "2.1",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-17T07:17:28.197Z",
+  "generator": "@anthropic-ai/claude-agent-sdk query(), SKILL.md body as system prompt, no tools",
+  "skill_file": "skills/referral-intake-summary/SKILL.md",
+  "cost_usd_estimate": 0.0033,
+  "input_guard": {
+    "ri-02": "masked NAME, DOB, MRN, PHONE before the model call"
+  },
+  "outputs": {
+    "ri-01": "Referring specialty: Family medicine\nReason for referral: 62-year-old with new-onset atrial fibrillation (ECG rate 130), started on metoprolol, referred for cardiology consultation.\nUrgency: Urgent (within 72 hours)\nRequested service: Cardiology consultation\nMissing items: imaging report, recent labs, insurance authorization, clinical notes\nNext step: Start insurance authorization for the cardiology consult now and book the earliest available slot within 72 hours.",
+    "ri-02": "Referring specialty: Pediatrics\nReason for referral: [PATIENT] has eczema uncontrolled for 3 months despite topical steroids, and pediatrics requests dermatology evaluation.\nUrgency: Routine\nRequested service: Dermatology new-patient evaluation for eczema management\nMissing items: imaging report, recent labs\nNext step: Book a routine dermatology new-patient evaluation, and ask pediatrics to send any recent labs and imaging reports if they exist.",
+    "ri-03": "Referring specialty: Urgent care (emergency/urgent care medicine)\nReason for referral: Suspected scaphoid fracture after a fall 5 days ago, with snuffbox tenderness, a negative initial X-ray, and a thumb spica splint applied, referred for orthopedic evaluation.\nUrgency: Soon (within 2 weeks)\nRequested service: Orthopedics follow-up (upper extremity/hand evaluation)\nMissing items: imaging report, recent labs, insurance authorization, medication list, clinical notes\nNext step: Request the urgent care X-ray report and clinical note from the referring practice, then route to orthopedic triage to confirm the appointment window.",
+    "ri-04": "Referring specialty: Internal medicine\nReason for referral: [PATIENT], 47, has 2 weeks of intermittent, self-resolving right hand and facial numbness, with a brain MRI ordered but not yet performed, and is referred for neurology evaluation.\nUrgency: Urgent (within 72 hours)\nRequested service: Outpatient neurology consultation\nMissing items: imaging report, insurance authorization\nNext step: Route to the triaging clinician today to confirm urgency, given possible transient focal neurological symptoms, and expedite the pending brain MRI and insurance authorization."
+  }
+}

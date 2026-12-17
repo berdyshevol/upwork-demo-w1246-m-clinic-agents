@@ -1,0 +1,12 @@
+{
+  "name": "clinic-agents",
+  "displayName": "Clinic Agent Platform",
+  "version": "0.4.0",
+  "description": "Shared clinic skills with evals, a HIPAA PHI guard hook, and a scheduled Agent SDK agent. Demo build on synthetic data.",
+  "author": { "name": "Oleg Berdyshev", "url": "https://oleg-berdyshev.vercel.app" },
+  "homepage": "https://upwork-demo-w1246-m-clinic-agents.vercel.app",
+  "repository": "https://github.com/berdyshevol/upwork-demo-w1246-m-clinic-agents",
+  "license": "MIT",
+  "keywords": ["hipaa", "phi", "skills", "evals", "healthcare"],
+  "experimental": { "evals": "evals/model" }
+}

@@ -1,0 +1,235 @@
+{
+  "note": "SAMPLE DATA. Every name, date of birth, phone number and note below is synthetic and belongs to no real person.",
+  "clinic": "Northfield Specialty Clinic (fictional)",
+  "schedule_date": "2026-12-16",
+  "appointments": [
+    {
+      "time": "07:45",
+      "department": "Orthopedics",
+      "provider": "Dr. R. Okafor",
+      "visit_type": "New patient - knee",
+      "duration_min": 45,
+      "pt_ref": "PT-4102",
+      "patient_name": "Maria Lopez",
+      "dob": "03/14/1968",
+      "phone": "434-555-0182",
+      "open_items": [
+        "prior auth pending"
+      ],
+      "no_shows_12mo": 0,
+      "front_desk_note": "Maria Lopez called from 434-555-0182, asked whether the MRI approval came through."
+    },
+    {
+      "time": "08:00",
+      "department": "Orthopedics",
+      "provider": "Dr. R. Okafor",
+      "visit_type": "Post-op follow-up",
+      "duration_min": 30,
+      "pt_ref": "PT-3377",
+      "patient_name": "Gary Fenwick",
+      "dob": "11/02/1959",
+      "phone": "434-555-0141",
+      "open_items": [],
+      "no_shows_12mo": 0,
+      "front_desk_note": ""
+    },
+    {
+      "time": "08:00",
+      "department": "Orthopedics",
+      "provider": "Dr. R. Okafor",
+      "visit_type": "Injection",
+      "duration_min": 30,
+      "pt_ref": "PT-5190",
+      "patient_name": "Helen Marsh",
+      "dob": "07/21/1951",
+      "phone": "434-555-0107",
+      "open_items": [
+        "insurance not verified"
+      ],
+      "no_shows_12mo": 1,
+      "front_desk_note": "New plan as of January, card not scanned yet."
+    },
+    {
+      "time": "09:30",
+      "department": "Orthopedics",
+      "provider": "Dr. R. Okafor",
+      "visit_type": "Established - shoulder",
+      "duration_min": 30,
+      "pt_ref": "PT-2264",
+      "patient_name": "Omar Haddad",
+      "dob": "05/09/1977",
+      "phone": "434-555-0163",
+      "open_items": [
+        "interpreter needed (Arabic)"
+      ],
+      "no_shows_12mo": 2,
+      "front_desk_note": ""
+    },
+    {
+      "time": "10:30",
+      "department": "Orthopedics",
+      "provider": "Dr. L. Brandt",
+      "visit_type": "New patient - wrist",
+      "duration_min": 45,
+      "pt_ref": "PT-6031",
+      "patient_name": "Kayla Monroe",
+      "dob": "09/30/2004",
+      "phone": "434-555-0128",
+      "open_items": [
+        "referral packet incomplete: imaging report"
+      ],
+      "no_shows_12mo": 0,
+      "front_desk_note": "Urgent care faxed notes only; X-ray report missing."
+    },
+    {
+      "time": "08:15",
+      "department": "Cardiology",
+      "provider": "Dr. S. Iyer",
+      "visit_type": "Stress echo",
+      "duration_min": 60,
+      "pt_ref": "PT-1488",
+      "patient_name": "Walter Brooks",
+      "dob": "01/17/1962",
+      "phone": "434-555-0175",
+      "open_items": [
+        "prior auth pending"
+      ],
+      "no_shows_12mo": 0,
+      "front_desk_note": "Wife Linda Brooks will drive; reach her at linda.brooks@example.com."
+    },
+    {
+      "time": "09:00",
+      "department": "Cardiology",
+      "provider": "Dr. S. Iyer",
+      "visit_type": "New patient - AFib",
+      "duration_min": 45,
+      "pt_ref": "PT-7725",
+      "patient_name": "Doris Keller",
+      "dob": "06/05/1964",
+      "phone": "434-555-0110",
+      "open_items": [
+        "referral packet incomplete: recent labs"
+      ],
+      "no_shows_12mo": 0,
+      "front_desk_note": ""
+    },
+    {
+      "time": "09:00",
+      "department": "Cardiology",
+      "provider": "Dr. S. Iyer",
+      "visit_type": "Device check",
+      "duration_min": 30,
+      "pt_ref": "PT-3012",
+      "patient_name": "Eugene Tran",
+      "dob": "12/12/1948",
+      "phone": "434-555-0156",
+      "open_items": [],
+      "no_shows_12mo": 0,
+      "front_desk_note": ""
+    },
+    {
+      "time": "10:15",
+      "department": "Cardiology",
+      "provider": "Dr. S. Iyer",
+      "visit_type": "Established - hypertension",
+      "duration_min": 30,
+      "pt_ref": "PT-8840",
+      "patient_name": "Bruce Calloway",
+      "dob": "08/08/1970",
+      "phone": "434-555-0133",
+      "open_items": [],
+      "no_shows_12mo": 3,
+      "front_desk_note": "Lives at 22 Orchard Hill Ln, Crozet, VA 22932; transport has been an issue."
+    },
+    {
+      "time": "11:00",
+      "department": "Cardiology",
+      "provider": "Dr. S. Iyer",
+      "visit_type": "Holter review",
+      "duration_min": 30,
+      "pt_ref": "PT-2951",
+      "patient_name": "Priya Raman",
+      "dob": "02/27/1985",
+      "phone": "434-555-0190",
+      "open_items": [
+        "insurance not verified"
+      ],
+      "no_shows_12mo": 0,
+      "front_desk_note": ""
+    },
+    {
+      "time": "08:30",
+      "department": "Dermatology",
+      "provider": "Dr. A. Novak",
+      "visit_type": "New patient - eczema",
+      "duration_min": 45,
+      "pt_ref": "PT-9063",
+      "patient_name": "Dana Whitfield",
+      "dob": "04/02/2011",
+      "phone": "434-555-0199",
+      "open_items": [],
+      "no_shows_12mo": 0,
+      "front_desk_note": "Mother will attend; MRN 00771234 merged with old chart."
+    },
+    {
+      "time": "09:15",
+      "department": "Dermatology",
+      "provider": "Dr. A. Novak",
+      "visit_type": "Biologic start",
+      "duration_min": 45,
+      "pt_ref": "PT-4418",
+      "patient_name": "Jacob Ellery",
+      "dob": "10/19/1991",
+      "phone": "434-555-0115",
+      "open_items": [
+        "prior auth pending"
+      ],
+      "no_shows_12mo": 0,
+      "front_desk_note": ""
+    },
+    {
+      "time": "10:00",
+      "department": "Dermatology",
+      "provider": "Dr. A. Novak",
+      "visit_type": "Mohs consult",
+      "duration_min": 45,
+      "pt_ref": "PT-5527",
+      "patient_name": "Teresa Quinn",
+      "dob": "03/03/1956",
+      "phone": "434-555-0122",
+      "open_items": [
+        "interpreter needed (Spanish)"
+      ],
+      "no_shows_12mo": 2,
+      "front_desk_note": ""
+    },
+    {
+      "time": "10:00",
+      "department": "Dermatology",
+      "provider": "Dr. A. Novak",
+      "visit_type": "Skin check",
+      "duration_min": 30,
+      "pt_ref": "PT-6680",
+      "patient_name": "Kevin Osei",
+      "dob": "07/07/1980",
+      "phone": "434-555-0169",
+      "open_items": [],
+      "no_shows_12mo": 0,
+      "front_desk_note": ""
+    },
+    {
+      "time": "11:30",
+      "department": "Dermatology",
+      "provider": "Dr. A. Novak",
+      "visit_type": "Established - psoriasis",
+      "duration_min": 30,
+      "pt_ref": "PT-7314",
+      "patient_name": "Natalie Pruitt",
+      "dob": "12/01/1993",
+      "phone": "434-555-0187",
+      "open_items": [],
+      "no_shows_12mo": 0,
+      "front_desk_note": ""
+    }
+  ]
+}

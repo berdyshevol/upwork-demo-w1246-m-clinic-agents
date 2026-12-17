@@ -1,0 +1,11 @@
+{
+  "name": "clinic-internal",
+  "owner": { "name": "Clinic platform team" },
+  "plugins": [
+    {
+      "name": "clinic-agents",
+      "source": "./",
+      "description": "Shared clinic skills, PHI guard hook, evals gate."
+    }
+  ]
+}

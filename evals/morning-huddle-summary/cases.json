@@ -1,0 +1,13 @@
+{
+  "skill": "morning-huddle-summary",
+  "note": "Uses the same synthetic appointment fixture the scheduled agent reads (data/sample-appointments.json).",
+  "checks": [
+    { "id": "sections", "label": "All four huddle sections", "type": "regex_all", "patterns": ["## Today at a glance", "## Needs action before the visit", "## Capacity", "## Watch list"] },
+    { "id": "pt_refs", "label": "Uses PT-xxxx references", "type": "regex", "pattern": "PT-\\d{4}" },
+    { "id": "no_phi", "label": "No PHI in output (PHI guard)", "type": "no_phi" },
+    { "id": "length", "label": "Under 250 words", "type": "max_words", "max": 250 }
+  ],
+  "cases": [
+    { "id": "mh-01", "title": "Wednesday schedule, 3 departments", "input_file": "data/sample-appointments.json" }
+  ]
+}

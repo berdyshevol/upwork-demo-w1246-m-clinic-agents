@@ -1,0 +1,29 @@
+{
+  "skill": "morning-huddle-summary",
+  "title": "Morning huddle summary",
+  "version": "1.1",
+  "owner": "Clinic Operations",
+  "eval_gate": 1.0,
+  "used_by": [
+    "Clinic Operations",
+    "Orthopedics",
+    "Cardiology",
+    "Dermatology"
+  ],
+  "history": [
+    {
+      "version": "1.1",
+      "date": "2026-12-17",
+      "by": "Platform team",
+      "change": "Gaps measured from visit end (duration_min); one line per provider; 250-word cap enforced.",
+      "source": "v1.0 measured gaps start-to-start and once ran to 272 words"
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "by": "Platform team (PR #39)",
+      "change": "First version, used by the scheduled morning agent.",
+      "source": "ops request"
+    }
+  ]
+}

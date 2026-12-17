@@ -1,0 +1,52 @@
+# The gate every skill change goes through. Runs on each pull request:
+#   1. PHI guard hook tests
+#   2. deterministic evals over the recorded outputs committed with the PR
+#      (min pass rate per skill from skills/<skill>/meta.json, no regression vs
+#      the previous published version)
+# No model call and no secret: the outputs were recorded by the PR author with
+# evals/record-outputs.ts and are part of the diff a reviewer reads.
+name: skill-evals
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - "evals/**"
+      - "hooks/**"
+      - ".claude-plugin/**"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: PHI guard tests
+        run: node --test hooks/tests/*.test.mjs
+      - name: Skill evals gate
+        run: node evals/run-evals.mjs
+      - name: Every recorded output passes the PHI guard
+        run: |
+          node -e '
+            const fs = require("fs"), path = require("path");
+            import("./hooks/lib/phi.mjs").then(({ phiFindings }) => {
+              let bad = 0;
+              for (const skill of fs.readdirSync("evals")) {
+                const dir = path.join("evals", skill, "outputs");
+                if (!fs.existsSync(dir)) continue;
+                for (const f of fs.readdirSync(dir)) {
+                  const rec = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+                  for (const [id, text] of Object.entries(rec.outputs)) {
+                    if (phiFindings(text).length) { console.log(`PHI in ${skill}/${f} ${id}`); bad++; }
+                  }
+                }
+              }
+              process.exit(bad ? 1 : 0);
+            });'
